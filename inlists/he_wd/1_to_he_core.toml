@@ -1,0 +1,33 @@
+# 0.15 Msun helium white dwarf, part 1 of 3: a 1.5 Msun, Z = 0.01 star from the ZAMS
+# until its helium core (X(H) < 0.1) reaches 0.15 Msun. Mirrors MESA's
+# star/test_suite/make_he_wd (inlist_to_he_core: X = 0.72, Y = 0.27, alpha = 1.89, no
+# winds, no diffusion). MESA starts from the pre-main sequence; we start on the ZAMS.
+
+[star]
+mass_msun = 1.5
+y = 0.27
+z = 0.01
+r_guess_rsun = 1.5
+
+[physics]
+alpha_mlt = 1.89
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.0
+overshoot_f_below = 0.0
+overshoot_f0 = 0.0
+
+[numerics]
+max_age_yr = 1.0e10
+max_steps = 5000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+he_core_mass_upper = 0.15
+
+[output]
+dir = "output/he_wd/1_to_he_core"
+profile_interval = 50
+save_model = true

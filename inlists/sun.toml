@@ -1,0 +1,37 @@
+# 1 Msun from ZAMS to the present solar age.
+# alpha_mlt, y and z come from `stellars calibrate inlists/sun_calibrate.toml`
+# (targets: L = 1 Lsun, R = 1 Rsun, (Z/X)_surf = 0.0229 at 4.57 Gyr).
+
+[star]
+mass_msun = 1.0
+y = 0.27235
+z = 0.01807
+
+[physics]
+alpha_mlt = 1.69703
+reimers_eta = 0.5
+opacity = "tables"     # OPAL + Ferguson (GS98); "analytic" for the Kramers fit
+# Outer boundary: "grey_integrated" integrates hydrostatic equilibrium through an
+# Eddington grey atmosphere with the actual opacity; "simple" uses P = (2/3) g/κ at the
+# photosphere, which underestimates the solar photospheric pressure by ~40% and needs
+# a ~0.4 larger alpha_mlt.
+atmosphere = "grey_integrated"
+metal_ionization = "saha"   # or "full"
+eos_debye_huckel = true     # Coulomb correction (otherwise ion-sphere lowering only)
+diffusion = true
+# Exponential overshoot (MESA-style f, f0). Core overshoot is normally off for ~1 Msun:
+# it keeps the small early convective core alive for the whole main sequence.
+overshoot_f_above = 0.0
+overshoot_f_below = 0.0
+overshoot_f0 = 0.0
+
+[numerics]
+n_zones = 800
+max_age_yr = 4.57e9
+
+[numerics.remesh]
+enabled = true
+
+[output]
+dir = "output/sun"
+profile_interval = 50

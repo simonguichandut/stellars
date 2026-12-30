@@ -1,0 +1,33 @@
+# Core helium burning in a 2 Msun star, part 2 of 2: from Y_c = 0.95 to core helium
+# exhaustion (Y_c < 1e-4), as MESA's inlist_hb_2M (max_years_for_timestep = 1e6).
+# MESA's test checks that the convective core mass at Y_c = 0.5 lies in
+# [0.14, 0.25] Msun.
+
+[star]
+initial_model = "output/hb_2M/1_to_zacheb/final.model.json"
+z = 0.02   # base metallicity of the opacity tables (mass and composition come from the model)
+
+[physics]
+alpha_mlt = 1.8
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.01
+overshoot_f_below = 0.0
+overshoot_f0 = 0.005
+
+[numerics]
+dt_init_yr = 1.0e3
+dt_max_yr = 1.0e6
+max_age_yr = 1.0e9
+max_steps = 20000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+yc_lower = 1.0e-4
+
+[output]
+dir = "output/hb_2M/2_hb"
+profile_interval = 50
+save_model = true

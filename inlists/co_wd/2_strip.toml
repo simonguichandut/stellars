@@ -1,0 +1,35 @@
+# Carbon-oxygen white dwarf, part 2 of 3: remove the envelope at 1e-5 Msun/yr down to
+# 0.525 Msun. Part 1 ends with a C/O core of 0.500 Msun under a 0.056 Msun helium
+# layer, because it stops before the thermal pulses that in real stars consume most
+# of the intershell; such a thick layer reignites as a helium-shell flash on the
+# cooling track (a late thermal pulse). Stripping into the helium layer leaves
+# ~0.01-0.015 Msun of helium, typical of white dwarfs, and no hydrogen. Then follow
+# the post-AGB contraction for 1e6 yr in all.
+
+[star]
+initial_model = "output/co_wd/1_eagb/final.model.json"
+z = 0.02
+
+[physics]
+alpha_mlt = 1.8
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.01
+overshoot_f_below = 0.0
+overshoot_f0 = 0.005
+relax_mass_msun = 0.525
+relax_mdot_msun_yr = 1.0e-5
+
+[numerics]
+dt_init_yr = 10.0
+dt_max_yr = 1.0e4
+max_age_yr = 1.0e6
+max_steps = 20000
+
+[numerics.remesh]
+enabled = true
+
+[output]
+dir = "output/co_wd/2_strip"
+profile_interval = 50
+save_model = true

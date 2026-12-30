@@ -1,0 +1,34 @@
+# 1 Msun pre-MS to WD, part 4 of 6: through the off-centre helium flash and its
+# subflashes, then core helium burning to exhaustion (Y_c < 1e-4). Reimers eta = 0.8.
+
+[star]
+initial_model = "output/1M_pre_ms_to_wd/3_to_start_he_core_flash/final.model.json"
+keep_age = true
+z = 0.02
+
+[physics]
+alpha_mlt = 2.0   # MESA default (the test does not set it); see docs/validation/full_evolution.md
+reimers_eta = 0.8
+blocker_eta = 0.7
+diffusion = false
+
+[numerics]
+sticky_radiative_after = 3   # MESA: make_gradr_sticky_in_solver_iters
+envelope_min_dt_yr = 2.0e-3  # damps the fast thermal mode of the cool envelope (T < 1e5 K);
+                             # see docs/validation/full_evolution.md
+dt_init_yr = 1.0
+dt_max_yr = 1.0e6
+max_age_yr = 2.0e10
+max_steps = 40000
+
+[numerics.remesh]
+enabled = true
+min_dt_yr = 1.0   # no remeshing at the flash peaks (steep profiles)
+
+[stop]
+yc_lower = 1.0e-4
+
+[output]
+dir = "output/1M_pre_ms_to_wd/4_to_end_core_he_burn"
+profile_interval = 100
+save_model = true

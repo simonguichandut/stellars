@@ -1,0 +1,33 @@
+# Carbon-oxygen white dwarf, part 3 of 3: cooling down to Teff = 4000 K (cooler
+# helium atmospheres leave the opacity tables). Compare with Mestel's law:
+# python3 scripts/wd_cooling.py output/co_wd/3_cool
+
+[star]
+initial_model = "output/co_wd/2_strip/final.model.json"
+z = 0.02
+
+[physics]
+alpha_mlt = 1.8
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.0
+overshoot_f_below = 0.0
+overshoot_f0 = 0.0
+
+[numerics]
+dt_init_yr = 10.0
+dt_max_yr = 1.0e9
+max_dlogl = 0.02
+max_age_yr = 1.0e10
+max_steps = 20000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+teff_lower = 4000.0
+
+[output]
+dir = "output/co_wd/3_cool"
+profile_interval = 50
+save_model = true

@@ -1,0 +1,30 @@
+# 0.15 Msun helium white dwarf, part 2 of 3: strip the envelope down to 0.15 Msun at
+# 1e-7 Msun/yr (MESA: relax_initial_mass with lg_max_abs_mdot = -7), then continue to
+# an age of 1e8 yr after the start of stripping.
+
+[star]
+initial_model = "output/he_wd/1_to_he_core/final.model.json"
+z = 0.01   # base metallicity of the opacity tables (mass and composition come from the model)
+
+[physics]
+alpha_mlt = 1.89
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.0
+overshoot_f_below = 0.0
+overshoot_f0 = 0.0
+relax_mass_msun = 0.15
+relax_mdot_msun_yr = 1.0e-7
+
+[numerics]
+dt_init_yr = 1.0e3
+max_age_yr = 1.0e8     # the age restarts at 0 from the loaded model
+max_steps = 5000
+
+[numerics.remesh]
+enabled = true
+
+[output]
+dir = "output/he_wd/2_remove_envelope"
+profile_interval = 20
+save_model = true

@@ -1,0 +1,31 @@
+# 1 Msun with the calibrated solar composition and alpha, from the ZAMS to the onset of
+# the helium flash at the tip of the red-giant branch (stop when L_He = 1e4 Lsun).
+# No diffusion and no winds, so that the tip core mass and luminosity can be compared
+# with the classic values (M_c ~ 0.47 Msun, log L ~ 3.4). ~15000 models, ~20 minutes.
+# Check the core mass-luminosity relation with
+#   python3 scripts/core_mass_luminosity.py output/1M_to_rgb_tip
+
+[star]
+mass_msun = 1.0
+y = 0.27235
+z = 0.01807
+
+[physics]
+alpha_mlt = 1.69703
+reimers_eta = 0.0
+diffusion = false
+
+[numerics]
+max_age_yr = 1.6e10
+max_steps = 30000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+log_l_he_upper = 4.0
+
+[output]
+dir = "output/1M_to_rgb_tip"
+profile_interval = 50
+save_model = true

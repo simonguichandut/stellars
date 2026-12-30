@@ -1,0 +1,32 @@
+# Solar calibration: adjusts alpha_mlt, star.y and star.z (starting from the values
+# below) so that L, R and the surface Z/X match the targets at max_age_yr.
+# Run with: stellars calibrate inlists/sun_calibrate.toml
+
+[star]
+mass_msun = 1.0
+y = 0.27235
+z = 0.01807
+
+[physics]
+alpha_mlt = 1.69703
+reimers_eta = 0.5
+opacity = "tables"
+atmosphere = "grey_integrated"
+metal_ionization = "saha"
+eos_debye_huckel = true
+diffusion = true
+
+[numerics]
+n_zones = 800
+max_age_yr = 4.57e9
+
+[output]
+dir = "output/sun_calibrated"
+profile_interval = 50
+
+[calibration]
+target_l_lsun = 1.0
+target_r_rsun = 1.0
+target_zx = 0.0229   # GS98 photospheric
+tol = 1.0e-3
+max_iter = 10

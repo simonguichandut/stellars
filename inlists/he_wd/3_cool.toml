@@ -1,0 +1,28 @@
+# 0.15 Msun helium white dwarf, part 3 of 3: cooling for 10 Gyr (MESA's inlist_evolve:
+# max_age = 1e10, max_years_for_timestep = 1e9).
+
+[star]
+initial_model = "output/he_wd/2_remove_envelope/final.model.json"
+z = 0.01   # base metallicity of the opacity tables (mass and composition come from the model)
+
+[physics]
+alpha_mlt = 1.89
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.0
+overshoot_f0 = 0.0
+overshoot_f_below = 0.0
+
+[numerics]
+dt_init_yr = 1.0e3
+dt_max_yr = 1.0e9
+max_age_yr = 1.0e10
+max_steps = 5000
+
+[numerics.remesh]
+enabled = true
+
+[output]
+dir = "output/he_wd/3_cool"
+profile_interval = 20
+save_model = true

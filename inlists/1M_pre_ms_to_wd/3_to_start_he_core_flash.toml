@@ -1,0 +1,28 @@
+# 1 Msun pre-MS to WD, part 3 of 6: up the red-giant branch with Reimers winds
+# (eta = 0.4) to helium ignition (L_He > 10 Lsun).
+
+[star]
+initial_model = "output/1M_pre_ms_to_wd/2_to_end_core_h_burn/final.model.json"
+keep_age = true
+z = 0.02
+
+[physics]
+alpha_mlt = 2.0   # MESA default (the test does not set it); see docs/validation/full_evolution.md
+reimers_eta = 0.4
+blocker_eta = 0.7
+diffusion = false
+
+[numerics]
+max_age_yr = 2.0e10
+max_steps = 30000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+log_l_he_upper = 1.0
+
+[output]
+dir = "output/1M_pre_ms_to_wd/3_to_start_he_core_flash"
+profile_interval = 100
+save_model = true

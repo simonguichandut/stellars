@@ -1,0 +1,39 @@
+# 1 Msun pre-MS to WD, part 5 of 6: up the asymptotic giant branch until the
+# hydrogen-rich envelope (M − M_He-core) is below 0.01 Msun. Reimers (eta = 0.8)
+# switches to Blöcker (eta = 0.7) once Y_c < 1e-4; exponential overshoot
+# (f = 0.014, f0 = 0.004) at every convective boundary.
+
+[star]
+initial_model = "output/1M_pre_ms_to_wd/4_to_end_core_he_burn/final.model.json"
+keep_age = true
+z = 0.02
+
+[physics]
+alpha_mlt = 2.0   # MESA default (the test does not set it); see docs/validation/full_evolution.md
+reimers_eta = 0.8
+blocker_eta = 0.7
+diffusion = false
+overshoot_f_above = 0.014
+overshoot_f_below = 0.014
+overshoot_f0 = 0.004
+
+[numerics]
+# The same flash options as part 4, for the helium-shell flashes (thermal pulses).
+sticky_radiative_after = 3
+envelope_min_dt_yr = 2.0e-3
+dt_init_yr = 1.0e2
+dt_max_yr = 1.0e6
+max_age_yr = 2.0e10
+max_steps = 100000
+
+[numerics.remesh]
+enabled = true
+min_dt_yr = 1.0
+
+[stop]
+envelope_mass_lower = 0.01
+
+[output]
+dir = "output/1M_pre_ms_to_wd/5_to_end_agb"
+profile_interval = 100
+save_model = true

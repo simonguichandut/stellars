@@ -1,0 +1,27 @@
+# 1 Msun pre-MS to WD, part 2 of 6: from the pre-main sequence to core hydrogen
+# depletion (X_c < 1e-4), with Reimers winds (eta = 0.8; negligible here).
+
+[star]
+initial_model = "output/1M_pre_ms_to_wd/1_pre_ms/final.model.json"
+keep_age = true
+z = 0.02
+
+[physics]
+alpha_mlt = 2.0   # MESA default (the test does not set it); see docs/validation/full_evolution.md
+reimers_eta = 0.8
+diffusion = false
+
+[numerics]
+max_age_yr = 2.0e10
+max_steps = 20000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+xc_lower = 1.0e-4
+
+[output]
+dir = "output/1M_pre_ms_to_wd/2_to_end_core_h_burn"
+profile_interval = 50
+save_model = true

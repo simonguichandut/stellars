@@ -1,0 +1,32 @@
+# 1 Msun from the pre-main sequence to a white dwarf, part 1 of 6, after MESA's
+# star/test_suite/1M_pre_ms_to_wd (Z = 0.02, Y = 0.28, Type 2 opacities with
+# Z_base = 0.02). alpha_MLT = 2 (MESA's default, which the test uses); no
+# diffusion. Build a fully convective pre-main-sequence model (T_c = 9e5 K) and let it
+# contract down the Hayashi track until L < 10 Lsun.
+
+[star]
+mass_msun = 1.0
+y = 0.28
+z = 0.02
+pre_ms = true
+
+[physics]
+alpha_mlt = 2.0   # MESA default (the test does not set it); see docs/validation/full_evolution.md
+reimers_eta = 0.0
+diffusion = false
+
+[numerics]
+dt_init_yr = 10.0
+max_age_yr = 1.0e8
+max_steps = 2000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+log_l_lower = 1.0
+
+[output]
+dir = "output/1M_pre_ms_to_wd/1_pre_ms"
+profile_interval = 50
+save_model = true

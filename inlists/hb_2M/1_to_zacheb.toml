@@ -1,0 +1,36 @@
+# Core helium burning in a 2 Msun star, part 1 of 2: from the ZAMS through the main
+# sequence and the red-giant branch to helium ignition, stopping once the centre has
+# burnt to Y_c = 0.95. Mirrors MESA's star/test_suite/hb_2M (inlist_to_TAMS and
+# inlist_to_ZACHeB): Z = 0.02, Y = 0.28, alpha = 1.8, no winds, no diffusion, Type 2
+# opacities with Zbase = 0.02. MESA locates convective boundaries with predictive
+# mixing (and the Ledoux criterion); here weak exponential overshoot (f = 0.01) beyond
+# the Schwarzschild boundary of convective cores plays that role.
+
+[star]
+mass_msun = 2.0
+y = 0.28
+z = 0.02
+r_guess_rsun = 1.7
+
+[physics]
+alpha_mlt = 1.8
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.01
+overshoot_f_below = 0.0
+overshoot_f0 = 0.005
+
+[numerics]
+max_age_yr = 3.0e9
+max_steps = 40000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+yc_lower = 0.95
+
+[output]
+dir = "output/hb_2M/1_to_zacheb"
+profile_interval = 100
+save_model = true

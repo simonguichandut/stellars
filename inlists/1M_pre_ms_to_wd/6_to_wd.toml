@@ -1,0 +1,34 @@
+# 1 Msun pre-MS to WD, part 6 of 6: post-AGB contraction and white-dwarf cooling
+# down to L = 0.1 Lsun, with nuclear heating and winds switched off (as MESA's
+# inlist_to_wd). Compare the final mass with initial-final mass relations
+# (0.53–0.55 Msun for a 1 Msun progenitor).
+
+[star]
+initial_model = "output/1M_pre_ms_to_wd/5_to_end_agb/final.model.json"
+keep_age = true
+z = 0.02
+
+[physics]
+alpha_mlt = 2.0   # MESA default (the test does not set it); see docs/validation/full_evolution.md
+reimers_eta = 0.0
+blocker_eta = 0.0
+diffusion = false
+eps_nuc_factor = 0.0
+
+[numerics]
+dt_init_yr = 1.0
+dt_max_yr = 1.0e8
+max_dlogteff = 0.01
+max_age_yr = 3.0e10
+max_steps = 30000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+log_l_lower = -1.0
+
+[output]
+dir = "output/1M_pre_ms_to_wd/6_to_wd"
+profile_interval = 50
+save_model = true

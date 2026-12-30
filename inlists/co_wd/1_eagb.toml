@@ -1,0 +1,33 @@
+# Carbon-oxygen white dwarf, part 1 of 3: the 2 Msun star of inlists/hb_2M from core
+# helium exhaustion up the early asymptotic giant branch, while the helium-burning
+# shell grows the C/O core, until it reaches 0.50 Msun.
+
+[star]
+initial_model = "output/hb_2M/2_hb/final.model.json"
+keep_age = true
+z = 0.02   # base metallicity of the opacity tables
+
+[physics]
+alpha_mlt = 1.8
+reimers_eta = 0.0
+diffusion = false
+overshoot_f_above = 0.01
+overshoot_f_below = 0.0
+overshoot_f0 = 0.005
+
+[numerics]
+dt_init_yr = 1.0e3
+dt_max_yr = 1.0e6
+max_age_yr = 2.0e9
+max_steps = 20000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+co_core_mass_upper = 0.50
+
+[output]
+dir = "output/co_wd/1_eagb"
+profile_interval = 100
+save_model = true

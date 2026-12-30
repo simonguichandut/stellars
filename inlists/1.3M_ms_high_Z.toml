@@ -1,0 +1,43 @@
+# Metal-rich low-mass star: 1.3 Msun, Z = 0.04, from the ZAMS until log(L/Lsun) = 0.7,
+# shortly after core hydrogen depletion. Mirrors MESA's star/test_suite/1.3M_ms_high_Z,
+# which runs on MESA defaults otherwise: Cox/TDC MLT with alpha = 2, Schwarzschild
+# criterion, no overshoot, no element diffusion, no winds, an Eddington T(tau)
+# atmosphere with the photospheric ("fixed") opacity, and GS98 opacities at Zbase =
+# 0.04. Differences: our ZAMS is a relaxed model in thermal equilibrium (MESA's test
+# evolves a pre-main-sequence model to L_nuc/L = 0.9), and the EOS and network are ours
+# (the network follows the hydrogen burning of MESA's basic.net).
+
+[star]
+mass_msun = 1.3
+y = 0.32            # MESA: initial_y = 0.24 + 2 Z
+z = 0.04
+x_he3 = 3.6e-5      # solar He3/He4 ratio, scaled to Y = 0.32 (MESA's default)
+r_guess_rsun = 1.2
+
+[physics]
+alpha_mlt = 2.0
+reimers_eta = 0.0
+opacity = "tables"
+atmosphere = "simple"       # MESA's T_tau / Eddington / 'fixed' opacity
+metal_ionization = "saha"
+eos_debye_huckel = true
+diffusion = false
+overshoot_f_above = 0.0
+overshoot_f_below = 0.0
+overshoot_f0 = 0.0
+
+[numerics]
+n_zones = 800
+max_age_yr = 2.0e10
+max_steps = 5000
+
+[numerics.remesh]
+enabled = true
+
+[stop]
+log_l_upper = 0.7
+teff_lower = 4000.0
+
+[output]
+dir = "output/1.3M_ms_high_Z"
+profile_interval = 50
